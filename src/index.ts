@@ -1,56 +1,64 @@
-export { default as Button } from './Button'
-export { default as IconButton } from './IconButton'
-export type { IconButtonVariant } from './IconButton'
-export { default as CancelButton } from './CancelButton'
-export { default as DeleteButton } from './DeleteButton'
-export { default as EditButton } from './EditButton'
-export { default as CopyButton } from './CopyButton'
+// ── Primitives ────────────────────────────────────────────────────────────────
+export { default as Button } from './primitives/Button'
+export { default as IconButton } from './primitives/IconButton'
+export type { IconButtonVariant } from './primitives/IconButton'
+export { default as CancelButton } from './primitives/CancelButton'
+export { default as DeleteButton } from './primitives/DeleteButton'
+export { default as EditButton } from './primitives/EditButton'
+export { default as CopyButton } from './primitives/CopyButton'
+export { default as FullscreenButton } from './primitives/FullscreenButton'
+export { default as Modal } from './primitives/Modal'
+export { default as Drawer } from './primitives/Drawer'
+export { default as ScrollPane } from './primitives/ScrollPane'
+export { default as Toggle } from './primitives/Toggle'
 
-export { default as Modal } from './Modal'
-export { default as Drawer } from './Drawer'
+// ── Display ───────────────────────────────────────────────────────────────────
+export { default as Chip } from './display/Chip'
+export { default as StatusBadge } from './display/StatusBadge'
+export { default as UserAvatar } from './display/UserAvatar'
+export { default as StatCard } from './display/StatCard'
+export { default as TagChips } from './display/TagChips'
 
-export { default as Chip } from './Chip'
-export { default as StatusBadge } from './StatusBadge'
+// ── Feedback ──────────────────────────────────────────────────────────────────
+export { default as EmptyState } from './feedback/EmptyState'
+export { default as LoadingGrid } from './feedback/LoadingGrid'
+export { default as LoadingTableSkeleton } from './feedback/LoadingTableSkeleton'
+export { default as LoadingDetailSkeleton } from './feedback/LoadingDetailSkeleton'
 
-export { default as SearchBar } from './SearchBar'
-export { default as FilterSelect } from './FilterSelect'
-export type { FilterSelectOption } from './FilterSelect'
-export { default as DateRangeSelect, DEFAULT_PRESETS, LAST_USED_PRESETS } from './DateRangeSelect'
-export type { DateRangeValue } from './DateRangeSelect'
-export { default as PageSizeSelector } from './PageSizeSelector'
+// ── Inputs ────────────────────────────────────────────────────────────────────
+export { default as SearchBar } from './inputs/SearchBar'
+export { default as FilterSelect } from './inputs/FilterSelect'
+export type { FilterSelectOption } from './inputs/FilterSelect'
+export { default as DateRangeSelect, DEFAULT_PRESETS, LAST_USED_PRESETS } from './inputs/DateRangeSelect'
+export type { DateRangeValue } from './inputs/DateRangeSelect'
+export { default as PageSizeSelector } from './inputs/PageSizeSelector'
+export { default as HuePicker } from './inputs/HuePicker'
 
-export { default as EmptyState } from './EmptyState'
-export { default as ScrollPane } from './ScrollPane'
-export { default as TagChips } from './TagChips'
-export { default as StatCard } from './StatCard'
-export { default as UserAvatar } from './UserAvatar'
-export { default as Breadcrumb } from './Breadcrumb'
-export type { BreadcrumbItem } from './Breadcrumb'
-export { default as Toggle } from './Toggle'
-export { default as HuePicker } from './HuePicker'
+// ── Navigation ────────────────────────────────────────────────────────────────
+export { default as Breadcrumb } from './navigation/Breadcrumb'
+export type { BreadcrumbItem } from './navigation/Breadcrumb'
 
-export { default as LoadingGrid } from './LoadingGrid'
-export { default as LoadingTableSkeleton } from './LoadingTableSkeleton'
-export { default as LoadingDetailSkeleton } from './LoadingDetailSkeleton'
-
-export { default as MetricCard, ResizeGrip } from './MetricCard'
-export { default as MetricBarGroup } from './MetricBarGroup'
-export { default as MetricDonut } from './MetricDonut'
-export { default as MetricDonutPair } from './MetricDonutPair'
-export { default as MetricROCCurve } from './MetricROCCurve'
-export { default as MetricConfusionMatrix } from './MetricConfusionMatrix'
+// ── Metrics ───────────────────────────────────────────────────────────────────
+export { default as MetricCard, CardWrapper, ResizeGrip } from './metrics/MetricCard'
+export type { CardHandleProps } from './metrics/MetricCard'
+export { default as MetricBarGroup } from './metrics/MetricBarGroup'
+export { default as MetricDonut } from './metrics/MetricDonut'
+export { default as MetricDonutPair } from './metrics/MetricDonutPair'
+export { default as MetricROCCurve, buildROCData } from './metrics/MetricROCCurve'
+export { default as MetricConfusionMatrix } from './metrics/MetricConfusionMatrix'
 
 export {
   getMetricMeta,
   getMetricQuality,
   getMetricQualityScore,
   sortMetricKeys,
+  QUALITY_TOKENS,
   BAR_GROUP_KEYS,
   CONFUSION_MATRIX_KEYS,
   DONUT_KEYS,
   ROC_CURVE_KEYS,
-} from './metricConfig'
-export type { MetricMeta, MetricTier, MetricDirection, MetricQuality } from './metricConfig'
+} from './metrics/metricConfig'
+export type { MetricMeta, MetricTier, MetricDirection, MetricQuality } from './metrics/metricConfig'
 
 export {
   getSizeConfig,
@@ -58,5 +66,5 @@ export {
   nextSize,
   autoFit,
   ITEM_SIZES,
-} from './metricSizes'
-export type { SizeLevel, SizeConfig } from './metricSizes'
+} from './metrics/metricSizes'
+export type { SizeLevel, SizeConfig } from './metrics/metricSizes'

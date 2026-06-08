@@ -1,12 +1,55 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { GripVertical } from 'lucide-react'
 import type { DraggableAttributes } from '@dnd-kit/core'
 import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
-import { getMetricMeta, getMetricQuality, getMetricQualityScore } from './metricConfig'
+import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from './metricConfig'
 import type { SizeLevel } from './metricSizes'
 
-interface MetricCardProps {
+export interface CardHandleProps {
+  attributes?: DraggableAttributes
+  listeners?: SyntheticListenerMap | undefined
+  isDragging?: boolean
+}
+
+export function CardWrapper({
+  index, isDragging = false, tooltip, attributes, listeners, children,
+}: CardHandleProps & {
+  index: number
+  tooltip?: string
+  children: ReactNode
+}) {
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0 }}
+      animate={{ opacity: isDragging ? 0.4 : 1 }}
+      transition={{
+        opacity: { duration: 0.2, delay: Math.min(index * 0.03, 0.25) },
+        layout:  { duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] },
+      }}
+      className="relative rounded-xl border border-border bg-surface p-5 flex flex-col h-full gap-3 select-none"
+    >
+      {attributes !== undefined && (
+        <div className="flex items-center gap-2" title={tooltip}>
+          <button
+            {...attributes}
+            {...(listeners ?? {})}
+            className="shrink-0 cursor-grab active:cursor-grabbing text-content-muted hover:text-content-secondary transition-colors touch-none"
+            tabIndex={-1}
+            aria-label="Drag to reorder"
+          >
+            <GripVertical size={14} />
+          </button>
+          <div className="flex-1" />
+        </div>
+      )}
+      {children}
+    </motion.div>
+  )
+}
+
+interface MetricCardProps extends CardHandleProps {
   metricKey: string
   value: number
   index: number
@@ -14,15 +57,6 @@ interface MetricCardProps {
   showResize: boolean
   onCycleSize: () => void
   onResizeDrag: (dir: 'grow' | 'shrink') => void
-  attributes: DraggableAttributes
-  listeners: SyntheticListenerMap | undefined
-  isDragging: boolean
-}
-
-const qualityTokens = {
-  success: { bar: 'bg-status-success', text: 'text-status-success' },
-  warning: { bar: 'bg-status-warning', text: 'text-status-warning' },
-  danger:  { bar: 'bg-status-danger',  text: 'text-status-danger'  },
 }
 
 export default function MetricCard({
@@ -32,26 +66,13 @@ export default function MetricCard({
   const meta         = getMetricMeta(metricKey)
   const quality      = getMetricQuality(value, meta.direction)
   const qualityScore = getMetricQualityScore(value, meta.direction)
-  const tokens       = qualityTokens[quality]
+  const tokens       = QUALITY_TOKENS[quality]
   const displayValue = Number.isInteger(value) ? String(value) : value.toFixed(4)
   const pct          = Math.round(qualityScore * 100)
   const barWidth     = `${Math.max(0, Math.min(100, qualityScore * 100))}%`
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0 }}
-      animate={{ opacity: isDragging ? 0.4 : 1 }}
-      transition={{ opacity: { duration: 0.2, delay: Math.min(index * 0.03, 0.25) }, layout: { duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] } }}
-      className="relative rounded-xl border border-border bg-surface p-4 flex flex-col h-full gap-3 select-none"
-    >
-      <div className="flex items-center gap-2" title={meta.description}>
-        <button {...attributes} {...listeners} className="shrink-0 cursor-grab active:cursor-grabbing text-content-muted hover:text-content-secondary transition-colors touch-none" tabIndex={-1} aria-label="Drag to reorder">
-          <GripVertical size={14} />
-        </button>
-        <div className="flex-1" />
-      </div>
-
+    <CardWrapper index={index} isDragging={isDragging} tooltip={meta.description} attributes={attributes} listeners={listeners}>
       <div className="flex flex-col gap-3">
         <p className={['font-mono font-bold tabular-nums leading-none text-4xl', tokens.text].join(' ')}>
           {displayValue}
@@ -63,9 +84,8 @@ export default function MetricCard({
           <span className="text-xs text-content-muted tabular-nums w-8 text-right">{pct}%</span>
         </div>
       </div>
-
       {showResize && <ResizeGrip onCycleSize={onCycleSize} onResizeDrag={onResizeDrag} sizeLevel={sizeLevel} />}
-    </motion.div>
+    </CardWrapper>
   )
 }
 
@@ -100,7 +120,6 @@ export function ResizeGrip({
     e.currentTarget.setPointerCapture(e.pointerId)
     lastPos.current = { x: e.clientX, y: e.clientY }
     dragged.current = false
-    document.dispatchEvent(new CustomEvent('metric-interact-start'))
   }
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
@@ -118,7 +137,6 @@ export function ResizeGrip({
     e.currentTarget.releasePointerCapture(e.pointerId)
     if (!dragged.current) onCycleSize()
     lastPos.current = null
-    document.dispatchEvent(new CustomEvent('metric-interact-end'))
   }
 
   return (

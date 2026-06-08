@@ -1,11 +1,7 @@
-import { motion } from 'framer-motion'
-import { GripVertical } from 'lucide-react'
-import type { DraggableAttributes } from '@dnd-kit/core'
-import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
 import type { SizeLevel } from './metricSizes'
-import { ResizeGrip } from './MetricCard'
+import { CardWrapper, ResizeGrip, type CardHandleProps } from './MetricCard'
 
-interface MetricConfusionMatrixProps {
+interface MetricConfusionMatrixProps extends CardHandleProps {
   fpRate: number
   fnRate: number
   index: number
@@ -13,9 +9,6 @@ interface MetricConfusionMatrixProps {
   showResize: boolean
   onCycleSize: () => void
   onResizeDrag: (dir: 'grow' | 'shrink') => void
-  attributes: DraggableAttributes
-  listeners: SyntheticListenerMap | undefined
-  isDragging: boolean
 }
 
 function pct(v: number) { return `${Math.round(v * 100)}%` }
@@ -30,20 +23,7 @@ export default function MetricConfusionMatrix({
   const cellPad = sizeLevel === 'lg' ? 'p-5'      : sizeLevel === 'md' ? 'p-3'      : 'p-1.5'
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0 }}
-      animate={{ opacity: isDragging ? 0.4 : 1 }}
-      transition={{ opacity: { duration: 0.2, delay: Math.min(index * 0.03, 0.25) }, layout: { duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] } }}
-      className="relative rounded-xl border border-border bg-surface p-4 flex flex-col h-full gap-3 select-none"
-    >
-      <div className="flex items-center gap-2">
-        <button {...attributes} {...listeners} className="shrink-0 cursor-grab active:cursor-grabbing text-content-muted hover:text-content-secondary transition-colors touch-none" tabIndex={-1} aria-label="Drag to reorder">
-          <GripVertical size={14} />
-        </button>
-        <div className="flex-1" />
-      </div>
-
+    <CardWrapper index={index} isDragging={isDragging} attributes={attributes} listeners={listeners}>
       <div className="flex flex-col justify-center flex-1">
         <div className="grid grid-cols-2 gap-2 mb-2 items-stretch">
           <div className={`border-l-2 border-status-success bg-status-success/8 ${cellPad}`}>
@@ -66,8 +46,7 @@ export default function MetricConfusionMatrix({
           </div>
         </div>
       </div>
-
       {showResize && <ResizeGrip onCycleSize={onCycleSize} onResizeDrag={onResizeDrag} sizeLevel={sizeLevel} />}
-    </motion.div>
+    </CardWrapper>
   )
 }

@@ -149,7 +149,6 @@ export function getMetricMeta(key: string): MetricMeta {
   )
 }
 
-// Returns 0–1 where 1 = best possible, regardless of direction.
 export function getMetricQualityScore(value: number, direction: MetricDirection): number {
   const clamped = Math.max(0, Math.min(1, value))
   return direction === 'higher' ? clamped : 1 - clamped
@@ -162,22 +161,18 @@ export function getMetricQuality(value: number, direction: MetricDirection): Met
   return 'danger'
 }
 
-// Keys that form the accuracy/precision/recall grouped bar chart.
+export const QUALITY_TOKENS: Record<MetricQuality, { text: string; bar: string; stroke: string }> = {
+  success: { text: 'text-status-success', bar: 'bg-status-success', stroke: 'var(--color-status-success)' },
+  warning: { text: 'text-status-warning', bar: 'bg-status-warning', stroke: 'var(--color-status-warning)' },
+  danger:  { text: 'text-status-danger',  bar: 'bg-status-danger',  stroke: 'var(--color-status-danger)'  },
+}
+
 export const BAR_GROUP_KEYS = ['accuracy', 'precision', 'recall'] as const
-
-// Keys that form the confusion matrix group.
 export const CONFUSION_MATRIX_KEYS = ['false_positive_rate', 'false_negative_rate'] as const
-
-// Keys that render as a radial donut gauge.
 export const DONUT_KEYS = new Set(['f1', 'f1_score', 'mcc'])
-
-// Keys that render as a shield fill.
 export const SHIELD_KEYS = new Set<string>()
-
-// Keys that render as an ROC curve.
 export const ROC_CURVE_KEYS = new Set(['auc_roc'])
 
-// Returns metric keys sorted by tier importance then alphabetically.
 export function sortMetricKeys(keys: string[]): string[] {
   const tierOrder: Record<MetricTier, number> = { primary: 0, secondary: 1, tertiary: 2 }
   return [...keys].sort((a, b) => {

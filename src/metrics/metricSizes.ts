@@ -9,10 +9,12 @@ const SIZE_ORDER: SizeLevel[] = ['lg', 'md', 'sm']
 
 export const ITEM_SIZES: Record<string, Record<SizeLevel, SizeConfig>> = {
   'bar-group':        { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'donut-pair':       { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
   'roc-curve':        { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
   'confusion-matrix': { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
   'donut':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'donut-pair':       { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'radar':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'apr':              { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
   'default':          { lg: { colSpan: 1, rowSpan: 1 }, md: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
 }
 
@@ -30,8 +32,6 @@ export function nextSize(current: SizeLevel): SizeLevel {
   return SIZE_ORDER[(SIZE_ORDER.indexOf(current) + 1) % SIZE_ORDER.length]
 }
 
-// Returns a generous row count so autoFit never shrinks cards based on viewport.
-// The grid scrolls naturally if it overflows — user controls sizes manually.
 export function getAvailableRows(): number {
   return 20
 }
@@ -46,7 +46,7 @@ export function autoFit(
   rowHeight = 300,
   gap = 12,
   shrinkOnly = false,
-  pinnedId?: string,       // protect this card from being shrunk (used during manual resize)
+  pinnedId?: string,
 ): Record<string, SizeLevel> {
   const availableRows  = getAvailableRows()
   const availableCells = cols * availableRows
@@ -58,7 +58,6 @@ export function autoFit(
       return sum + cfg.colSpan * cfg.rowSpan
     }, 0)
 
-  // Helper: try to shrink one card, optionally skipping the pinned card
   function shrinkOne(skipPinned: boolean): boolean {
     for (const targetType of SHRINK_PRIORITY) {
       for (const id of order) {
@@ -76,8 +75,6 @@ export function autoFit(
 
   let safety = 0
   while (totalCells() > availableCells && safety++ < 30) {
-    // First try to shrink other cards while protecting the pinned one.
-    // If that fails (others are already at sm), allow shrinking the pinned card too.
     if (!shrinkOne(true) && !shrinkOne(false)) break
   }
 
