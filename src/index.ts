@@ -7,10 +7,16 @@ export { default as DeleteButton } from './primitives/buttons/DeleteButton'
 export { default as EditButton } from './primitives/buttons/EditButton'
 export { default as CopyButton } from './primitives/buttons/CopyButton'
 export { default as FullscreenButton } from './primitives/buttons/FullscreenButton'
+export { default as CloseAllButton } from './primitives/buttons/CloseAllButton'
+export { default as RegisterAssetButton } from './primitives/buttons/RegisterAssetButton'
+export { default as SyncAssetButton } from './primitives/buttons/SyncAssetButton'
 
 // ── Primitives / Overlays ─────────────────────────────────────────────────────
 export { default as Modal } from './primitives/overlays/Modal'
 export { default as Drawer } from './primitives/overlays/Drawer'
+export { default as HfMissingModal } from './primitives/overlays/HfMissingModal'
+export { default as RegisterAssetModal } from './primitives/overlays/RegisterAssetModal'
+export type { RegisterAssetFormData } from './primitives/overlays/RegisterAssetModal'
 
 // ── Primitives / Controls ─────────────────────────────────────────────────────
 export { default as Toggle } from './primitives/controls/Toggle'
@@ -19,6 +25,10 @@ export { default as ScrollPane } from './primitives/controls/ScrollPane'
 // ── Display / Badges ──────────────────────────────────────────────────────────
 export { default as Chip } from './display/badges/Chip'
 export { default as StatusBadge } from './display/badges/StatusBadge'
+export { default as ActivityBadge } from './display/badges/ActivityBadge'
+
+// ── Display / Icons ───────────────────────────────────────────────────────────
+export { default as PageIcon } from './display/icons/PageIcon'
 
 // ── Display / Cards ───────────────────────────────────────────────────────────
 export { default as StatCard } from './display/cards/StatCard'
