@@ -1,5 +1,5 @@
-import type { SizeLevel } from './metricSizes'
-import { CardWrapper, ResizeGrip, type CardHandleProps } from './MetricCard'
+﻿import type { SizeLevel } from '../config/metricSizes'
+import { CardWrapper, ResizeGrip, type CardHandleProps } from '../card/MetricCard'
 
 interface MetricConfusionMatrixProps extends CardHandleProps {
   fpRate: number

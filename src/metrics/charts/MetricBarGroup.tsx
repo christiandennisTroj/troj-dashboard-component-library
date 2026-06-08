@@ -1,7 +1,7 @@
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Cell, LabelList } from 'recharts'
-import { getMetricMeta } from './metricConfig'
-import type { SizeLevel } from './metricSizes'
-import { CardWrapper, ResizeGrip, type CardHandleProps } from './MetricCard'
+﻿import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Cell, LabelList } from 'recharts'
+import { getMetricMeta } from '../config/metricConfig'
+import type { SizeLevel } from '../config/metricSizes'
+import { CardWrapper, ResizeGrip, type CardHandleProps } from '../card/MetricCard'
 
 interface MetricBarGroupProps extends CardHandleProps {
   keys: string[]

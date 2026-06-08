@@ -1,10 +1,10 @@
-import { useRef, type ReactNode } from 'react'
+﻿import { useRef, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { GripVertical } from 'lucide-react'
 import type { DraggableAttributes } from '@dnd-kit/core'
 import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
-import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from './metricConfig'
-import type { SizeLevel } from './metricSizes'
+import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from '../config/metricConfig'
+import type { SizeLevel } from '../config/metricSizes'
 
 export interface CardHandleProps {
   attributes?: DraggableAttributes
@@ -145,7 +145,7 @@ export function ResizeGrip({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       className="absolute bottom-2 right-2 opacity-25 hover:opacity-60 transition-opacity cursor-se-resize p-1 touch-none"
-      title={`Size: ${sizeLevel} — drag or click to resize`}
+      title={`Size: ${sizeLevel} â€” drag or click to resize`}
       aria-label="Resize card"
     >
       <GripDots />

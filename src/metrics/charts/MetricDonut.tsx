@@ -1,7 +1,7 @@
-import { ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
-import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from './metricConfig'
-import type { SizeLevel } from './metricSizes'
-import { CardWrapper, ResizeGrip, type CardHandleProps } from './MetricCard'
+﻿import { ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
+import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from '../config/metricConfig'
+import type { SizeLevel } from '../config/metricSizes'
+import { CardWrapper, ResizeGrip, type CardHandleProps } from '../card/MetricCard'
 
 interface MetricDonutProps extends CardHandleProps {
   metricKey: string

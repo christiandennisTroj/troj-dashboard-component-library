@@ -1,7 +1,7 @@
-import { ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis } from 'recharts'
-import { getMetricQuality, QUALITY_TOKENS } from './metricConfig'
-import type { SizeLevel } from './metricSizes'
-import { CardWrapper, ResizeGrip, type CardHandleProps } from './MetricCard'
+﻿import { ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis } from 'recharts'
+import { getMetricQuality, QUALITY_TOKENS } from '../config/metricConfig'
+import type { SizeLevel } from '../config/metricSizes'
+import { CardWrapper, ResizeGrip, type CardHandleProps } from '../card/MetricCard'
 
 interface MetricROCCurveProps extends CardHandleProps {
   value: number
