@@ -1,0 +1,180 @@
+/* TrojAI UI — design tokens
+   Import this file in your app before @import "tailwindcss":
+
+     @import "@trojaisec/ui/tokens.css";
+     @import "tailwindcss";
+
+   This registers all semantic utility classes:
+     Surfaces:  bg-page · bg-surface · bg-surface-raised · bg-surface-elevated · bg-surface-inset
+     Text:      text-content · text-content-secondary · text-content-tertiary · text-content-muted
+     Borders:   border-border · border-border-strong
+     Brand:     bg-brand · text-accent · bg-accent · border-accent
+     Status:    text-status-{success|warning|danger|info|pending|running|purple|orange|pink}
+                bg-status-* and border-status-* with opacity modifiers (e.g. /15)
+*/
+
+/* Class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── BRAND TOKENS ────────────────────────────────────────────────────────── */
+:root {
+  --brand-hue:   120;
+  --brand-l-mid: 52%;
+  --logo-color:  hsl(120, 95%, 43%);
+  --brand-50:  hsl(var(--brand-hue), 83%, clamp(0%, calc(var(--brand-l-mid) + 44%), 100%));
+  --brand-100: hsl(var(--brand-hue), 81%, clamp(0%, calc(var(--brand-l-mid) + 38%), 100%));
+  --brand-200: hsl(var(--brand-hue), 77%, clamp(0%, calc(var(--brand-l-mid) + 28%), 100%));
+  --brand-300: hsl(var(--brand-hue), 68%, clamp(0%, calc(var(--brand-l-mid) + 15%), 100%));
+  --brand-400: hsl(var(--brand-hue), 64%, var(--brand-l-mid));
+  --brand-500: hsl(var(--brand-hue), 84%, clamp(0%, calc(var(--brand-l-mid) - 13%), 100%));
+  --brand-600: hsl(var(--brand-hue), 93%, clamp(0%, calc(var(--brand-l-mid) - 22%), 100%));
+  --brand-700: hsl(var(--brand-hue), 94%, clamp(0%, calc(var(--brand-l-mid) - 28%), 100%));
+  --brand-800: hsl(var(--brand-hue), 88%, clamp(0%, calc(var(--brand-l-mid) - 32%), 100%));
+  --brand-900: hsl(var(--brand-hue), 86%, clamp(0%, calc(var(--brand-l-mid) - 35%), 100%));
+}
+
+/* ─── LIGHT THEME ─────────────────────────────────────────────────────────── */
+:root, .light {
+  --surface-page:     #f6f8fa;
+  --surface-base:     #ffffff;
+  --surface-raised:   #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-inset:    #f1f4f8;
+
+  --text-primary:     #0f172a;
+  --text-secondary:   #334155;
+  --text-tertiary:    #71717a;
+  --text-muted:       #94a3b8;
+
+  --border-base:      #e2e8f0;
+  --border-strong:    #cbd5e1;
+
+  --accent:           var(--brand-600);
+
+  --status-success:   #10b981;
+  --status-warning:   #f59e0b;
+  --status-danger:    #ef4444;
+  --status-info:      #3b82f6;
+  --status-pending:   #f59e0b;
+  --status-running:   #3b82f6;
+  --status-purple:    #8b5cf6;
+  --status-orange:    #f97316;
+  --status-pink:      #ec4899;
+}
+
+/* ─── DARK THEME ──────────────────────────────────────────────────────────── */
+.dark {
+  --surface-page:     #080a14;
+  --surface-base:     #111624;
+  --surface-raised:   #161c2d;
+  --surface-elevated: #1c253a;
+  --surface-inset:    #1e253a;
+
+  --text-primary:     #e8edf8;
+  --text-secondary:   #bac4dc;
+  --text-tertiary:    #8c98b6;
+  --text-muted:       #64708e;
+
+  --border-base:      #20283e;
+  --border-strong:    #323c58;
+
+  --accent:           var(--brand-400);
+
+  --status-success:   #10b981;
+  --status-warning:   #fbbf24;
+  --status-danger:    #f87171;
+  --status-info:      #60a5fa;
+  --status-pending:   #fbbf24;
+  --status-running:   #60a5fa;
+  --status-purple:    #a78bfa;
+  --status-orange:    #fb923c;
+  --status-pink:      #f472b6;
+}
+
+/* ─── TAILWIND UTILITIES ──────────────────────────────────────────────────── */
+@theme inline {
+  --color-page:             var(--surface-page);
+  --color-surface:          var(--surface-base);
+  --color-surface-raised:   var(--surface-raised);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-inset:    var(--surface-inset);
+  --color-surface-zebra:    var(--surface-inset);
+  --color-surface-sticky:   var(--surface-raised);
+  --color-surface-alt:      var(--surface-inset);
+  --color-hover:            var(--surface-inset);
+  --color-surface-brand-hover: color-mix(in srgb, var(--brand-500) 3%, transparent);
+
+  --color-content:           var(--text-primary);
+  --color-content-secondary: var(--text-secondary);
+  --color-content-tertiary:  var(--text-tertiary);
+  --color-content-muted:     var(--text-muted);
+  --color-content-faint:     var(--text-muted);
+
+  --color-border:        var(--border-base);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-brand:  var(--brand-500);
+
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger:  var(--status-danger);
+  --color-status-info:    var(--status-info);
+  --color-status-pending: var(--status-pending);
+  --color-status-running: var(--status-running);
+  --color-status-purple:  var(--status-purple);
+  --color-status-orange:  var(--status-orange);
+  --color-status-pink:    var(--status-pink);
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* ─── HUE/LIGHTNESS SLIDERS ───────────────────────────────────────────────── */
+.hue-slider,
+.lightness-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.hue-slider {
+  background: linear-gradient(to right,
+    hsl(0,80%,55%), hsl(30,80%,55%), hsl(60,80%,55%), hsl(90,80%,55%),
+    hsl(120,80%,55%), hsl(150,80%,55%), hsl(180,80%,55%), hsl(210,80%,55%),
+    hsl(240,80%,55%), hsl(270,80%,55%), hsl(300,80%,55%), hsl(330,80%,55%),
+    hsl(360,80%,55%)
+  );
+}
+
+.hue-slider::-webkit-slider-thumb,
+.lightness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.hue-slider::-moz-range-thumb,
+.lightness-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--surface-inset); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

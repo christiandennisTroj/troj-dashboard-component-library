@@ -1,0 +1,135 @@
+import { useState, useRef, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
+
+interface TagChipsProps {
+  items: string[]
+  colorClass: string
+  maxVisible?: number
+}
+
+interface PopoverProps {
+  items: string[]
+  colorClass: string
+  anchor: { current: HTMLButtonElement | null }
+  onClose: () => void
+}
+
+function TagPopover({ items, colorClass, anchor, onClose }: PopoverProps) {
+  const popoverRef = useRef<HTMLDivElement>(null)
+  const [style, setStyle] = useState<React.CSSProperties>({ opacity: 0, position: 'fixed' })
+  const [arrowLeft, setArrowLeft] = useState(12)
+
+  useEffect(() => {
+    const btn = anchor.current
+    if (!btn) return
+    const rect = btn.getBoundingClientRect()
+    const btnCenterX = rect.left + rect.width / 2
+    const left = Math.max(8, Math.min(btnCenterX - 140, window.innerWidth - 296))
+    setArrowLeft(Math.max(8, Math.min(btnCenterX - left - 5, 270)))
+    setStyle({
+      position: 'fixed',
+      top: rect.top,
+      left,
+      transform: 'translateY(calc(-100% - 8px))',
+      opacity: 1,
+    })
+  }, [anchor])
+
+  useEffect(() => {
+    function onMouseDown(e: MouseEvent) {
+      if (
+        popoverRef.current?.contains(e.target as Node) ||
+        anchor.current?.contains(e.target as Node)
+      ) return
+      onClose()
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose()
+    }
+    function onScroll() { onClose() }
+    document.addEventListener('mousedown', onMouseDown)
+    document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('scroll', onScroll, true)
+    window.addEventListener('resize', onClose)
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown)
+      document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('resize', onClose)
+    }
+  }, [anchor, onClose])
+
+  return createPortal(
+    <div
+      ref={popoverRef}
+      style={style}
+      className="z-[9999] w-max max-w-[280px] rounded-lg border border-border bg-surface-elevated shadow-modal p-2.5"
+    >
+      <div className="flex flex-wrap gap-1">
+        {items.map(item => (
+          <span
+            key={item}
+            className={`inline-flex max-w-[200px] items-center rounded-full px-2 py-0.5 text-xs font-semibold ${colorClass}`}
+            title={item}
+          >
+            <span className="truncate">{item}</span>
+          </span>
+        ))}
+      </div>
+      {/* Caret pointing down toward the button */}
+      <div
+        style={{ left: arrowLeft }}
+        className="absolute -bottom-[5px] h-2.5 w-2.5 rotate-45 border-b border-r border-border bg-surface-elevated"
+      />
+    </div>,
+    document.body,
+  )
+}
+
+export default function TagChips({ items, colorClass, maxVisible = 2 }: TagChipsProps) {
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef<HTMLButtonElement>(null)
+
+  const close = useCallback(() => setOpen(false), [])
+
+  if (!items.length) return <span className="text-xs text-content-faint">—</span>
+
+  const visible = items.slice(0, maxVisible)
+  const overflow = items.length - maxVisible
+
+  return (
+    <div className="flex flex-nowrap gap-1 min-w-0">
+      {visible.map(item => (
+        <span
+          key={item}
+          className={`inline-flex max-w-[80px] items-center rounded-full px-2 py-0.5 text-xs font-semibold ${colorClass}`}
+          title={item}
+        >
+          <span className="truncate">{item}</span>
+        </span>
+      ))}
+      {overflow > 0 && (
+        <>
+          <button
+            ref={btnRef}
+            type="button"
+            onClick={e => { e.stopPropagation(); setOpen(o => !o) }}
+            aria-label={`Show ${overflow} more`}
+            className={[
+              'inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-medium leading-none',
+              'ring-1 ring-border transition-colors',
+              open
+                ? 'bg-hover text-content ring-border-strong'
+                : 'bg-surface-inset text-content-secondary hover:bg-hover hover:text-content',
+            ].join(' ')}
+          >
+            +{overflow}
+          </button>
+          {open && (
+            <TagPopover items={items} colorClass={colorClass} anchor={btnRef} onClose={close} />
+          )}
+        </>
+      )}
+    </div>
+  )
+}

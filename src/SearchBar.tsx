@@ -1,0 +1,30 @@
+import { Search } from 'lucide-react'
+
+const sizeStyles = {
+  sm: 'py-1.5 text-sm',
+  md: 'py-2 text-sm',
+  lg: 'py-2.5 text-sm',
+}
+
+interface Props {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  className?: string
+  size?: 'sm' | 'md' | 'lg'
+}
+
+export default function SearchBar({ value, onChange, placeholder = 'Search...', className = '', size = 'sm' }: Props) {
+  return (
+    <div className={`relative flex ${className}`}>
+      <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-content-faint pointer-events-none" />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className={`flex-1 bg-surface border border-border-strong text-content rounded-lg pl-7 pr-3 placeholder:text-content-muted focus:outline-none focus:border-border-strong transition-colors shadow-sm ${sizeStyles[size]}`}
+      />
+    </div>
+  )
+}
