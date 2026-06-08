@@ -1,0 +1,10 @@
+@import '../tokens.css';
+@import 'tailwindcss';
+
+body {
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 1.5rem;
+}
