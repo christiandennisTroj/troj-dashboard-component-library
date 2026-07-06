@@ -1,21 +1,21 @@
-export type SizeLevel = 'lg' | 'md' | 'sm'
+export type SizeLevel = 'lg' | 'md' | 'tall' | 'sm'
 
 export interface SizeConfig {
   colSpan: number
   rowSpan: number
 }
 
-const SIZE_ORDER: SizeLevel[] = ['lg', 'md', 'sm']
+const SIZE_ORDER: SizeLevel[] = ['lg', 'md', 'tall', 'sm']
 
 export const ITEM_SIZES: Record<string, Record<SizeLevel, SizeConfig>> = {
-  'bar-group':        { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'roc-curve':        { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'confusion-matrix': { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'donut':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'donut-pair':       { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'radar':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'apr':              { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
-  'default':          { lg: { colSpan: 1, rowSpan: 1 }, md: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'bar-group':        { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, tall: { colSpan: 1, rowSpan: 2 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'roc-curve':        { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'confusion-matrix': { lg: { colSpan: 3, rowSpan: 2 }, md: { colSpan: 2, rowSpan: 1 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'donut':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'mcc-gauge':        { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'donut-pair':       { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 1, rowSpan: 2 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'radar':            { lg: { colSpan: 3, rowSpan: 3 }, md: { colSpan: 2, rowSpan: 2 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
+  'default':          { lg: { colSpan: 1, rowSpan: 1 }, md: { colSpan: 1, rowSpan: 1 }, tall: { colSpan: 1, rowSpan: 1 }, sm: { colSpan: 1, rowSpan: 1 } },
 }
 
 export function getSizeConfig(type: string, level: SizeLevel): SizeConfig {
@@ -36,7 +36,7 @@ export function getAvailableRows(): number {
   return 20
 }
 
-const SHRINK_PRIORITY = ['roc-curve', 'donut-pair', 'bar-group', 'confusion-matrix', 'donut']
+const SHRINK_PRIORITY = ['roc-curve', 'donut-pair', 'bar-group', 'confusion-matrix', 'donut', 'mcc-gauge']
 
 export function autoFit(
   order: string[],

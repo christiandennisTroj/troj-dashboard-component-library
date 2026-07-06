@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
 interface ModalProps {
@@ -7,10 +8,11 @@ interface ModalProps {
   title: string
   children: React.ReactNode
   align?: 'center' | 'top'
-  size?: 'md' | 'lg'
+  size?: 'md' | 'lg' | 'xl' | '2xl'
+  headerActions?: React.ReactNode
 }
 
-export default function Modal({ open, onClose, title, children, align = 'center', size = 'md' }: ModalProps) {
+export default function Modal({ open, onClose, title, children, align = 'center', size = 'md', headerActions }: ModalProps) {
   useEffect(() => {
     if (!open) return
     document.body.style.overflow = 'hidden'
@@ -25,15 +27,16 @@ export default function Modal({ open, onClose, title, children, align = 'center'
 
   if (!open) return null
 
-  return (
+  return createPortal(
     <div className={`fixed inset-0 z-50 flex justify-center px-4 ${align === 'top' ? 'items-start pt-16' : 'items-center'}`}>
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className={`relative z-10 w-full ${size === 'lg' ? 'max-w-2xl' : 'max-w-lg'} bg-surface rounded-xl border border-border shadow-2xl max-h-[90vh] flex flex-col`}>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
-          <h2 className="text-base font-semibold text-content">{title}</h2>
+      <div className="absolute inset-0 backdrop-blur-sm" style={{ background: 'var(--color-overlay)' }} onClick={onClose} />
+      <div className={`relative z-10 w-full ${size === '2xl' ? 'max-w-6xl' : size === 'xl' ? 'max-w-4xl' : size === 'lg' ? 'max-w-2xl' : 'max-w-lg'} bg-surface rounded-xl border border-border shadow-2xl max-h-[90vh] flex flex-col`}>
+        <div className="flex items-center gap-3 px-6 py-4 border-b border-border shrink-0">
+          <h2 className="text-2xl font-bold text-content flex-1">{title}</h2>
+          {headerActions}
           <button
             onClick={onClose}
-            className="text-content-muted hover:text-content transition-colors rounded-md p-0.5"
+            className="text-content-muted hover:text-content transition-colors rounded-md p-0.5 cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -42,6 +45,7 @@ export default function Modal({ open, onClose, title, children, align = 'center'
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

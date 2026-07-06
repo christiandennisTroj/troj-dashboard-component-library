@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import Modal from './Modal'
-import Button from '../buttons/Button'
 
 interface Props {
   open: boolean
@@ -17,9 +16,17 @@ interface Props {
 }
 
 export default function HfMissingModal({
-  open, onClose, title, description,
-  keepLabel = 'Keep', actionLabel, actionLoadingLabel,
-  onKeep, onAction, loading, children,
+  open,
+  onClose,
+  title,
+  description,
+  keepLabel = 'Keep',
+  actionLabel,
+  actionLoadingLabel,
+  onKeep,
+  onAction,
+  loading,
+  children,
 }: Props) {
   return (
     <Modal open={open} onClose={onClose} title={title}>
@@ -27,12 +34,20 @@ export default function HfMissingModal({
         <p className="text-sm text-content-secondary">{description}</p>
         {children}
         <div className="flex justify-end gap-2 pt-1">
-          <Button variant="success" onClick={onKeep} disabled={loading}>
+          <button
+            onClick={onKeep}
+            disabled={loading}
+            className="px-4 py-2 text-sm rounded-lg border border-status-success/30 bg-status-success/10 text-status-success hover:bg-status-success/20 disabled:opacity-40 transition-colors"
+          >
             {keepLabel}
-          </Button>
-          <Button variant="danger" onClick={onAction} disabled={loading}>
+          </button>
+          <button
+            onClick={onAction}
+            disabled={loading}
+            className="px-4 py-2 text-sm rounded-lg border border-status-danger/30 bg-status-danger/10 text-status-danger hover:bg-status-danger/20 disabled:opacity-40 transition-colors"
+          >
             {loading && actionLoadingLabel ? actionLoadingLabel : actionLabel}
-          </Button>
+          </button>
         </div>
       </div>
     </Modal>

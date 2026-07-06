@@ -30,7 +30,7 @@ export default function FullscreenButton({ size = 15, className = '' }: Props) {
       className={[
         'flex items-center justify-center w-7 h-7 rounded-md',
         'text-content-muted hover:text-accent hover:bg-accent/10',
-        'transition-colors duration-150',
+        'transition-colors duration-150 cursor-pointer',
         className,
       ].join(' ')}
     >

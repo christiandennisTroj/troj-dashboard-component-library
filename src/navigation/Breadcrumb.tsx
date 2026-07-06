@@ -10,6 +10,8 @@ interface Props {
 }
 
 export default function Breadcrumb({ items }: Props) {
+  if (items.length < 2) return null
+
   return (
     <nav className="flex items-center gap-1 mb-6" aria-label="Breadcrumb">
       {items.map((item, i) => {
