@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 interface Props {
   name: string
@@ -20,6 +20,7 @@ function getInitials(name: string): string {
 
 export default function UserAvatar({ name, avatarUrl, size = 'md', className = '' }: Props) {
   const [imgError, setImgError] = useState(false)
+  useEffect(() => { setImgError(false) }, [avatarUrl])
   const showImage = !!avatarUrl && !imgError
 
   return (

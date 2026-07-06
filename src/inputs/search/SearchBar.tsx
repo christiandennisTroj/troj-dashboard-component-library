@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 
 const sizeStyles = {
   sm: 'py-1.5 text-sm',
@@ -23,8 +23,15 @@ export default function SearchBar({ value, onChange, placeholder = 'Search...', 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`flex-1 bg-surface border border-border-strong text-content rounded-lg pl-7 pr-3 placeholder:text-content-muted focus:outline-none focus:border-border-strong transition-colors shadow-sm ${sizeStyles[size]}`}
+        className={`flex-1 bg-surface border border-border-strong text-content rounded-lg pl-7 pr-7 placeholder:text-content-muted focus:outline-none focus:border-border-strong transition-colors shadow-sm ${sizeStyles[size]}`}
       />
+      <button
+        type="button"
+        onClick={() => onChange('')}
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-content-muted opacity-40 hover:opacity-80 transition-opacity cursor-pointer"
+      >
+        <X size={13} />
+      </button>
     </div>
   )
 }

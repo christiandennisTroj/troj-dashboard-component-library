@@ -7,8 +7,10 @@ const meta: Meta<typeof MetricConfusionMatrix> = {
   title: 'Metrics/Charts/MetricConfusionMatrix',
   component: MetricConfusionMatrix,
   argTypes: {
-    fpRate: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
-    fnRate: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
+    tp: { control: { type: 'number', min: 0 } },
+    tn: { control: { type: 'number', min: 0 } },
+    fp: { control: { type: 'number', min: 0 } },
+    fn: { control: { type: 'number', min: 0 } },
     sizeLevel: { control: 'select', options: ['sm', 'md', 'lg'] },
   },
 }
@@ -18,8 +20,10 @@ type Story = StoryObj<typeof MetricConfusionMatrix>
 
 export const Default: Story = {
   args: {
-    fpRate: 0.08,
-    fnRate: 0.11,
+    tp: 460,
+    tn: 412,
+    fp: 40,
+    fn: 55,
     index: 0,
     sizeLevel: 'md',
     showResize: false,
@@ -30,8 +34,10 @@ export const Default: Story = {
 
 export const HighFP: Story = {
   args: {
-    fpRate: 0.42,
-    fnRate: 0.05,
+    tp: 300,
+    tn: 260,
+    fp: 210,
+    fn: 25,
     index: 0,
     sizeLevel: 'md',
     showResize: false,
@@ -42,8 +48,40 @@ export const HighFP: Story = {
 
 export const HighFN: Story = {
   args: {
-    fpRate: 0.05,
-    fnRate: 0.45,
+    tp: 260,
+    tn: 470,
+    fp: 25,
+    fn: 225,
+    index: 0,
+    sizeLevel: 'md',
+    showResize: false,
+    onCycleSize: noop,
+    onResizeDrag: noop,
+  },
+}
+
+export const Estimated: Story = {
+  args: {
+    tp: 460,
+    tn: 412,
+    fp: 40,
+    fn: 55,
+    quality: 'estimated',
+    index: 0,
+    sizeLevel: 'md',
+    showResize: false,
+    onCycleSize: noop,
+    onResizeDrag: noop,
+  },
+}
+
+export const Unavailable: Story = {
+  args: {
+    tp: 0,
+    tn: 0,
+    fp: 0,
+    fn: 0,
+    quality: 'unavailable',
     index: 0,
     sizeLevel: 'md',
     showResize: false,
@@ -58,8 +96,10 @@ export const Sizes: Story = {
       {(['sm', 'md', 'lg'] as const).map((sz, i) => (
         <MetricConfusionMatrix
           key={sz}
-          fpRate={0.08}
-          fnRate={0.11}
+          tp={460}
+          tn={412}
+          fp={40}
+          fn={55}
           index={i}
           sizeLevel={sz}
           showResize={false}

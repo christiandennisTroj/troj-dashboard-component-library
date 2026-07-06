@@ -167,11 +167,33 @@ export const QUALITY_TOKENS: Record<MetricQuality, { text: string; bar: string; 
   danger:  { text: 'text-status-danger',  bar: 'bg-status-danger',  stroke: 'var(--color-status-danger)'  },
 }
 
+// Keys that form the accuracy/precision/recall grouped bar chart.
 export const BAR_GROUP_KEYS = ['accuracy', 'precision', 'recall'] as const
-export const CONFUSION_MATRIX_KEYS = ['false_positive_rate', 'false_negative_rate'] as const
-export const DONUT_KEYS = new Set(['f1', 'f1_score', 'mcc'])
+
+// Keys that form the confusion matrix group (raw counts from the eval client).
+export const CONFUSION_MATRIX_KEYS = ['tp', 'tn', 'fp', 'fn'] as const
+
+// Keys that render as a radial donut gauge.
+export const DONUT_KEYS = new Set(['f1', 'f1_score'])
+
+// Keys that render as the MCC speedometer gauge (native -1..1 range, no normalisation).
+export const MCC_GAUGE_KEYS = new Set(['mcc'])
+
+// Keys that render as a shield fill.
 export const SHIELD_KEYS = new Set<string>()
+
+// Keys that render as an ROC curve.
 export const ROC_CURVE_KEYS = new Set(['auc_roc'])
+
+// Shared color palette for multi-series charts (matches RING_COLORS in MCCGauge).
+export const SERIES_COLORS = [
+  'var(--color-status-success)',
+  'var(--color-status-info)',
+  'var(--color-status-warning)',
+  'var(--color-status-purple)',
+  'var(--color-status-orange)',
+  'var(--color-status-pink)',
+]
 
 export function sortMetricKeys(keys: string[]): string[] {
   const tierOrder: Record<MetricTier, number> = { primary: 0, secondary: 1, tertiary: 2 }

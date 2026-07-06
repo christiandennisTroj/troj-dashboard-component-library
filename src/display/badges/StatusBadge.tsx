@@ -1,4 +1,4 @@
-import { Check, X, Ban, Clock, Play, Loader2 } from 'lucide-react'
+import { Check, X, Ban, Clock, Play, Loader2, Zap } from 'lucide-react'
 
 interface Config {
   className: string
@@ -36,6 +36,37 @@ const BADGE_CONFIG: Record<string, Config> = {
     className: 'bg-status-danger/15 text-status-danger border border-status-danger/30',
     icon: <Ban size={12} />,
     label: 'Cancelled',
+  },
+  cached: {
+    className: 'bg-status-info/15 text-status-info border border-status-info/30',
+    icon: <Zap size={12} />,
+    label: 'Cached',
+  },
+  // Classifier type approval statuses
+  approved: {
+    className: 'bg-status-success/15 text-status-success border border-status-success/30',
+    icon: <Check size={12} />,
+    label: 'Approved',
+  },
+  rejected: {
+    className: 'bg-status-danger/15 text-status-danger border border-status-danger/30',
+    icon: <X size={12} />,
+    label: 'Rejected',
+  },
+  pending_review: {
+    className: 'bg-status-warning/15 text-status-warning border border-status-warning/30',
+    icon: <Clock size={12} />,
+    label: 'Pending Review',
+  },
+  none: {
+    className: 'bg-status-purple/15 text-status-purple border border-status-purple/30',
+    icon: null,
+    label: 'Built-in',
+  },
+  deleted: {
+    className: 'bg-surface-inset text-content-tertiary border border-border',
+    icon: <Ban size={12} />,
+    label: 'Deleted',
   },
 }
 

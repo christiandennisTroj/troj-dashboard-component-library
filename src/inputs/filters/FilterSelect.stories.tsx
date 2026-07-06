@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { useState } from 'react'
 import { Tag, Layers, CheckCircle } from 'lucide-react'
-import FilterSelect from './FilterSelect'
+import FilterSelect, { EMPTY_FILTER, type FilterValue } from './FilterSelect'
 
 const meta: Meta<typeof FilterSelect> = {
   title: 'Inputs/Filters/FilterSelect',
@@ -25,8 +25,8 @@ const typeOptions = [
 ]
 
 function FilterDemo() {
-  const [status, setStatus] = useState<string | undefined>()
-  const [type, setType]     = useState<string | undefined>()
+  const [status, setStatus] = useState<FilterValue>(EMPTY_FILTER)
+  const [type, setType]     = useState<FilterValue>(EMPTY_FILTER)
   return (
     <div className="flex gap-2 flex-wrap">
       <FilterSelect
@@ -43,11 +43,11 @@ function FilterDemo() {
         onChange={setType}
         options={typeOptions}
       />
-      {(status || type) && (
-        <p className="text-xs text-content-secondary self-center">
-          status={status ?? 'all'} · type={type ?? 'all'}
-        </p>
-      )}
+      <p className="text-xs text-content-secondary self-center">
+        status: +{status.includes.join(',') || 'any'} / -{status.excludes.join(',') || 'none'}
+        {' · '}
+        type: +{type.includes.join(',') || 'any'} / -{type.excludes.join(',') || 'none'}
+      </p>
     </div>
   )
 }
@@ -56,7 +56,7 @@ export const Default: Story = { render: () => <FilterDemo /> }
 
 export const Single: Story = {
   render: () => {
-    const [val, setVal] = useState<string | undefined>()
+    const [val, setVal] = useState<FilterValue>(EMPTY_FILTER)
     return (
       <FilterSelect
         icon={<Tag size={14} />}
@@ -71,4 +71,17 @@ export const Single: Story = {
       />
     )
   },
+}
+
+export const Disabled: Story = {
+  render: () => (
+    <FilterSelect
+      icon={<Tag size={14} />}
+      placeholder="Use Case"
+      value={EMPTY_FILTER}
+      onChange={() => {}}
+      options={typeOptions}
+      disabled
+    />
+  ),
 }

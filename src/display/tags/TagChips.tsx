@@ -1,31 +1,38 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 
 interface TagChipsProps {
   items: string[]
   colorClass: string
   maxVisible?: number
+  chipClassName?: string
+  getLabel?: (item: string) => string
+  getHref?: (item: string) => string | undefined
 }
 
-interface PopoverProps {
+export interface PopoverProps {
   items: string[]
   colorClass: string
   anchor: { current: HTMLButtonElement | null }
   onClose: () => void
 }
 
-function TagPopover({ items, colorClass, anchor, onClose }: PopoverProps) {
+export function TagPopover({ items, colorClass, anchor, onClose }: PopoverProps) {
   const popoverRef = useRef<HTMLDivElement>(null)
   const [style, setStyle] = useState<React.CSSProperties>({ opacity: 0, position: 'fixed' })
   const [arrowLeft, setArrowLeft] = useState(12)
 
   useEffect(() => {
     const btn = anchor.current
-    if (!btn) return
+    const pop = popoverRef.current
+    if (!btn || !pop) return
     const rect = btn.getBoundingClientRect()
+    const popWidth = pop.offsetWidth
+    const half = popWidth / 2
     const btnCenterX = rect.left + rect.width / 2
-    const left = Math.max(8, Math.min(btnCenterX - 140, window.innerWidth - 296))
-    setArrowLeft(Math.max(8, Math.min(btnCenterX - left - 5, 270)))
+    const left = Math.max(8, Math.min(btnCenterX - half, window.innerWidth - popWidth - 8))
+    setArrowLeft(Math.max(8, Math.min(btnCenterX - left - 5, popWidth - 10)))
     setStyle({
       position: 'fixed',
       top: rect.top,
@@ -86,28 +93,39 @@ function TagPopover({ items, colorClass, anchor, onClose }: PopoverProps) {
   )
 }
 
-export default function TagChips({ items, colorClass, maxVisible = 2 }: TagChipsProps) {
+export default function TagChips({ items, colorClass, maxVisible = 2, chipClassName = '', getLabel, getHref }: TagChipsProps) {
   const [open, setOpen] = useState(false)
   const btnRef = useRef<HTMLButtonElement>(null)
 
   const close = useCallback(() => setOpen(false), [])
 
-  if (!items.length) return <span className="text-xs text-content-faint">—</span>
+  if (!items.length) return <span className="text-xs text-content-faint">-</span>
 
   const visible = items.slice(0, maxVisible)
   const overflow = items.length - maxVisible
 
   return (
-    <div className="flex flex-nowrap gap-1 min-w-0">
-      {visible.map(item => (
-        <span
-          key={item}
-          className={`inline-flex max-w-[80px] items-center rounded-full px-2 py-0.5 text-xs font-semibold ${colorClass}`}
-          title={item}
-        >
-          <span className="truncate">{item}</span>
-        </span>
-      ))}
+    <div className="flex flex-wrap gap-1 min-w-0">
+      {visible.map(item => {
+        const href = getHref?.(item)
+        const cls = `inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${chipClassName} ${colorClass}`
+        const content = <span className="whitespace-nowrap">{getLabel ? getLabel(item) : item}</span>
+        return href ? (
+          <Link
+            key={item}
+            to={href}
+            onClick={e => e.stopPropagation()}
+            className={`${cls} cursor-pointer`}
+            title={item}
+          >
+            {content}
+          </Link>
+        ) : (
+          <span key={item} className={cls} title={item}>
+            {content}
+          </span>
+        )
+      })}
       {overflow > 0 && (
         <>
           <button

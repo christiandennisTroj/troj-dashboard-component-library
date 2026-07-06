@@ -8,6 +8,7 @@ interface Props {
   title: string
   disabled?: boolean
   variant?: IconButtonVariant
+  size?: 'sm' | 'md'
   className?: string
 }
 
@@ -16,14 +17,21 @@ const VARIANT_CLASS: Record<IconButtonVariant, string> = {
   danger:  'text-status-danger hover:bg-status-danger/10',
 }
 
+const SIZE_CLASS = {
+  md: { button: 'px-2 py-1', icon: 'w-5 h-5' },
+  sm: { button: 'px-1 py-0.5', icon: 'w-4 h-4' },
+}
+
 export default function IconButton({
   icon: Icon,
   onClick,
   title,
   disabled,
   variant = 'default',
+  size = 'md',
   className = '',
 }: Props) {
+  const { button, icon } = SIZE_CLASS[size]
   return (
     <button
       type="button"
@@ -31,9 +39,9 @@ export default function IconButton({
       disabled={disabled}
       title={title}
       aria-label={title}
-      className={`p-1 rounded transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${VARIANT_CLASS[variant]} ${className}`}
+      className={`${button} rounded transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${VARIANT_CLASS[variant]} ${className}`}
     >
-      <Icon className="w-5 h-5" />
+      <Icon className={icon} />
     </button>
   )
 }

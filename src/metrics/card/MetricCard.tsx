@@ -1,10 +1,13 @@
-﻿import { useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { GripVertical } from 'lucide-react'
 import type { DraggableAttributes } from '@dnd-kit/core'
 import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
 import { getMetricMeta, getMetricQuality, getMetricQualityScore, QUALITY_TOKENS } from '../config/metricConfig'
 import type { SizeLevel } from '../config/metricSizes'
+import InfoTip from '../../display/tooltips/InfoTip'
+
+// ── Shared handle props ───────────────────────────────────────────────────────
 
 export interface CardHandleProps {
   attributes?: DraggableAttributes
@@ -12,30 +15,37 @@ export interface CardHandleProps {
   isDragging?: boolean
 }
 
+// ── Shared card wrapper ───────────────────────────────────────────────────────
+
 export function CardWrapper({
-  index, isDragging = false, tooltip, attributes, listeners, children,
+  index, isDragging = false, tooltip, attributes, listeners, onClick, children,
 }: CardHandleProps & {
   index: number
   tooltip?: string
+  onClick?: () => void
   children: ReactNode
 }) {
+  const clickable = !!onClick
   return (
     <motion.div
       layout
-      initial={{ opacity: 0 }}
       animate={{ opacity: isDragging ? 0.4 : 1 }}
       transition={{
-        opacity: { duration: 0.2, delay: Math.min(index * 0.03, 0.25) },
-        layout:  { duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] },
+        layout: { duration: 1.1, ease: [0.25, 0.46, 0.45, 0.94] },
       }}
-      className="relative rounded-xl border border-border bg-surface p-5 flex flex-col h-full gap-3 select-none"
+      onClick={onClick}
+      className={[
+        'relative rounded-xl border border-border bg-surface p-5 flex flex-col h-full gap-3 select-none transition-colors focus:outline-none',
+        clickable ? 'cursor-pointer hover:bg-surface-raised hover:border-border-strong' : '',
+      ].join(' ')}
     >
       {attributes !== undefined && (
         <div className="flex items-center gap-2" title={tooltip}>
           <button
             {...attributes}
             {...(listeners ?? {})}
-            className="shrink-0 cursor-grab active:cursor-grabbing text-content-muted hover:text-content-secondary transition-colors touch-none"
+            onClick={e => e.stopPropagation()}
+            className="shrink-0 cursor-grab active:cursor-grabbing text-content-muted hover:text-content-secondary transition-colors touch-none focus:outline-none"
             tabIndex={-1}
             aria-label="Drag to reorder"
           >
@@ -49,9 +59,12 @@ export function CardWrapper({
   )
 }
 
+// ── Metric card ───────────────────────────────────────────────────────────────
+
 interface MetricCardProps extends CardHandleProps {
   metricKey: string
-  value: number
+  value: number | null
+  tip?: string
   index: number
   sizeLevel: SizeLevel
   showResize: boolean
@@ -60,34 +73,40 @@ interface MetricCardProps extends CardHandleProps {
 }
 
 export default function MetricCard({
-  metricKey, value, index, sizeLevel, showResize,
+  metricKey, value, tip, index, sizeLevel, showResize,
   onCycleSize, onResizeDrag, attributes, listeners, isDragging,
 }: MetricCardProps) {
   const meta         = getMetricMeta(metricKey)
-  const quality      = getMetricQuality(value, meta.direction)
-  const qualityScore = getMetricQualityScore(value, meta.direction)
+  // value is null when the metric is undefined for this run (e.g. AUC on a single-class
+  // dataset) - show "N/A" with a neutral bar rather than a misleading 0.0.
+  const undefinedMetric = value == null
+  const quality      = undefinedMetric ? 'warning' : getMetricQuality(value, meta.direction)
+  const qualityScore = undefinedMetric ? 0 : getMetricQualityScore(value, meta.direction)
   const tokens       = QUALITY_TOKENS[quality]
-  const displayValue = Number.isInteger(value) ? String(value) : value.toFixed(4)
+  const displayValue = undefinedMetric ? 'N/A' : Number.isInteger(value) ? String(value) : value.toFixed(4)
   const pct          = Math.round(qualityScore * 100)
   const barWidth     = `${Math.max(0, Math.min(100, qualityScore * 100))}%`
 
   return (
-    <CardWrapper index={index} isDragging={isDragging} tooltip={meta.description} attributes={attributes} listeners={listeners}>
+    <CardWrapper index={index} isDragging={isDragging} tooltip={undefinedMetric ? `${meta.description} - not defined for this run` : meta.description} attributes={attributes} listeners={listeners}>
       <div className="flex flex-col gap-3">
-        <p className={['font-mono font-bold tabular-nums leading-none text-4xl', tokens.text].join(' ')}>
+        <p className={['font-mono font-bold tabular-nums leading-none text-4xl', undefinedMetric ? 'text-content-muted' : tokens.text].join(' ')}>
           {displayValue}
         </p>
         <div className="flex items-center gap-2">
           <div className="flex-1 h-1 bg-surface-inset overflow-hidden">
-            <div className={['h-full transition-all duration-500', tokens.bar].join(' ')} style={{ width: barWidth }} />
+            {!undefinedMetric && <div className={['h-full transition-all duration-500', tokens.bar].join(' ')} style={{ width: barWidth }} />}
           </div>
-          <span className="text-xs text-content-muted tabular-nums w-8 text-right">{pct}%</span>
+          <span className="text-xs text-content-muted tabular-nums w-8 text-right">{undefinedMetric ? '-' : `${pct}%`}</span>
+          {tip && <InfoTip text={tip} size={11} />}
         </div>
       </div>
       {showResize && <ResizeGrip onCycleSize={onCycleSize} onResizeDrag={onResizeDrag} sizeLevel={sizeLevel} />}
     </CardWrapper>
   )
 }
+
+// ── Resize grip ───────────────────────────────────────────────────────────────
 
 function GripDots() {
   return (
@@ -144,8 +163,9 @@ export function ResizeGrip({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onClick={e => e.stopPropagation()}
       className="absolute bottom-2 right-2 opacity-25 hover:opacity-60 transition-opacity cursor-se-resize p-1 touch-none"
-      title={`Size: ${sizeLevel} â€” drag or click to resize`}
+      title={`Size: ${sizeLevel} - drag or click to resize`}
       aria-label="Resize card"
     >
       <GripDots />
